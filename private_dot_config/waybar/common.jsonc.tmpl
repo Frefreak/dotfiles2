@@ -13,14 +13,13 @@
     "cffi/system-memory",
     "cffi/system-network",
     "cffi/volume",
-    "custom/notifications",
+    "cffi/notifications",
     "cffi/calendar",
     "tray"
   ],
-  "custom/notifications": {
-    "format": "󰂚",
-    "tooltip-format": "Notifications",
-    "on-click": "swaync-client -t"
+  "cffi/notifications": {
+    "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
+    "options": { "widget": "notifications" }
   },
   "tray": {
     "icon-size": 16,

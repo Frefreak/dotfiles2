@@ -236,12 +236,11 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "waybar"
+spawn-at-startup "systemctl" "--user" "start" "waybar.service"
 spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" \
     "timeout" "300" "niri msg action power-off-monitors" \
     "resume" "niri msg action power-on-monitors"
 spawn-sh-at-startup "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/auto-width.py\""
-spawn-at-startup "swaync"
 spawn-at-startup "gnome-screenshot-bridge"
 spawn-at-startup "x11-popup-identity" "--float-app" "Feishu"
 include optional=true "polkit.kdl"
@@ -390,8 +389,11 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: Cryptty" { spawn "cryptty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+E hotkey-overlay-title="File manager: Dolphin" { spawn "dolphin"; }
-    Mod+N hotkey-overlay-title="Notification center" {
-        spawn "swaync-client" "-t";
+    Mod+N hotkey-overlay-title="Notification panel" {
+        spawn "gdbus" "call" "--session" \
+            "--dest" "local.carson.NotificationPanel" \
+            "--object-path" "/local/carson/NotificationPanel" \
+            "--method" "local.carson.NotificationPanel.Toggle";
     }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 

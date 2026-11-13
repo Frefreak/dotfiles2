@@ -11,8 +11,6 @@ Library/**
 .config/systemd/user/default.target.wants/feishu-tray-monitor.service
 .config/systemd/user/vmware-clipboard.service
 .config/systemd/user/graphical-session.target.wants/vmware-clipboard.service
-.config/systemd/user/graphical-session.target.wants/swaync.service
-.config/systemd/user/mako.service
 .config/autostart/vmware-user.desktop
 .config/fuzzel
 .config/gtk-3.0
@@ -24,6 +22,7 @@ Library/**
 .config/lxqt
 .config/mimeapps.list
 .local/share/applications
+.local/share/dbus-1/services/org.freedesktop.Notifications.service
 .local/share/icons/beeper.png
 .local/share/icons/hicolor/512x512/apps/cryptty.png
 .local/share/fcitx5

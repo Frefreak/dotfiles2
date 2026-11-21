@@ -11,6 +11,7 @@
   "modules-right": [
     "cffi/system-cpu",
     "cffi/system-memory",
+    "cffi/system-disk",
     "cffi/system-network",
     "cffi/volume",
     "cffi/notifications",
@@ -49,6 +50,10 @@
   "cffi/system-memory": {
     "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
     "options": { "widget": "memory", "radius": 12 }
+  },
+  "cffi/system-disk": {
+    "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
+    "options": { "widget": "disk", "radius": 12 }
   },
   "cffi/system-network": {
     "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",

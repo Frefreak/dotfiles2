@@ -11,10 +11,25 @@ window#waybar {
     border-radius: 12px;
 }
 
+menu,
 tooltip {
-    background: #211b30;
-    border: 1px solid #514568;
+    background: rgba(35, 29, 48, 0.90);
+    color: #e5dff2;
+    border: 1px solid rgba(212, 196, 238, 0.20);
+    border-radius: 12px;
+}
+
+menu {
+    padding: 4px;
+}
+
+menuitem {
+    padding: 5px 8px;
     border-radius: 8px;
+}
+
+menuitem:hover {
+    background: rgba(192, 171, 229, 0.18);
 }
 
 tooltip label {

@@ -14,10 +14,15 @@
     "cffi/system-disk",
     "cffi/system-network",
     "cffi/volume",
+    "cffi/devices",
     "cffi/notifications",
     "cffi/calendar",
     "tray"
   ],
+  "cffi/devices": {
+    "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
+    "options": { "widget": "devices" }
+  },
   "cffi/notifications": {
     "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
     "options": { "widget": "notifications" }

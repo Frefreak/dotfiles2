@@ -304,6 +304,11 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    match app-id="(?i)^feh$"
+    open-floating true
+}
+
 // Float anonymous windows before their app identity arrives.
 window-rule {
     exclude app-id="(?s).+"

@@ -42,9 +42,6 @@ window:
 
 keyboard:
   bindings:
-    - key: Enter
-      modifiers: [Shift]
-      text: "\u001b\r"
 #   option_as_alt: only_left
 #   padding:
 #     x: 2
@@ -82,3 +79,6 @@ markers:
 #   overlap_max: 2
 # selection:
 #   word_characters: /\._-~:@%+=,#?
+# command_output:
+#   max_lines: 100
+#   max_bytes: 16384

@@ -19,6 +19,7 @@ Library/**
 .config/environment.d/60-dark-theme.conf
 .config/xdg-desktop-portal
 .config/fcitx5
+.config/fcitx5-dictation
 .config/lxqt
 .config/mimeapps.list
 .local/share/applications

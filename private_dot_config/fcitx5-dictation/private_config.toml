@@ -1,0 +1,9 @@
+languages = ["zh", "en"]
+provider = "openai" # or "gemini"
+
+# Without a command, the worker reads OPENAI_API_KEY or GEMINI_API_KEY.
+[openai]
+key_command = ["pass", "show", "openai-apikey-asr"]
+
+[gemini]
+model = "gemini-3.5-flash-lite"

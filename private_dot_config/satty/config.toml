@@ -1,2 +1,5 @@
+[general]
+actions-on-right-click = ["save-to-clipboard"]
+
 [font]
 fallback = ["LXGW WenKai GB Screen"]

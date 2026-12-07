@@ -82,3 +82,6 @@ markers:
 # command_output:
 #   max_lines: 100
 #   max_bytes: 16384
+# rendered_text:
+#   enabled:
+#   - latex

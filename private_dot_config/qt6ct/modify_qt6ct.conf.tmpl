@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+import configparser
+import sys
+
+shared = configparser.RawConfigParser()
+shared.read_string(r'''{{ include ".chezmoitemplates/qt6ct-shared.ini" }}''')
+
+original = sys.stdin.read()
+local = configparser.RawConfigParser()
+local.optionxform = str
+local.read_string(original)
+
+changed = False
+for section in shared.sections():
+    if not local.has_section(section):
+        local.add_section(section)
+    for key, value in shared.items(section):
+        if local.get(section, key, fallback=None) != value:
+            local.set(section, key, value)
+            changed = True
+
+if changed:
+    local.write(sys.stdout, space_around_delimiters=False)
+else:
+    sys.stdout.write(original)

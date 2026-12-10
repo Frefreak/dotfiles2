@@ -1,7 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
+frame=$(mktemp)
+trap 'rm -f -- "$frame"' EXIT
+exec {ready}< <(exec "$HOME/.local/bin/wayfreeze" --hide-cursor \
+    --after-freeze-cmd 'echo ready')
+freezer=$!
+thaw() {
+    kill "$freezer" 2>/dev/null || true
+    wait "$freezer" 2>/dev/null || true
+}
+trap 'thaw; rm -f -- "$frame"' EXIT
+read -r <&"$ready"
 geometry=$(slurp) || exit 0
+grim -g "$geometry" -t ppm "$frame"
+thaw
+trap 'rm -f -- "$frame"' EXIT
+
 mkdir -p "$HOME/Pictures/Screenshots"
-grim -g "$geometry" -t ppm - |
-    satty --filename - --copy-command wl-copy \
-        --output-filename "$HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+satty --filename - --copy-command wl-copy \
+    --output-filename "$HOME/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png" \
+    < "$frame"

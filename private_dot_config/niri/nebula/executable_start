@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -eu
+
+image=${1:-"$HOME/Pictures/Wallpapers/nebula-4k.png"}
+image=$(realpath -e -- "$image")
+cd -- "$(dirname -- "$0")"
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+
+# Only use connector power when the active output is unambiguous.
+power=
+output=$(niri msg -j outputs | jq -r '
+    [.[] | select(.current_mode != null) | .name]
+    | if length == 1 then .[0] else empty end
+') || output=
+if [[ -n $output ]]; then
+    paths=(/sys/class/drm/card*-"$output"/dpms)
+    if [[ ${#paths[@]} == 1 && -r ${paths[0]} ]]; then
+        power=${paths[0]}
+    fi
+fi
+
+if make --quiet BUILD="$build"; then
+    "$build/nebula" "$image" "$power" &
+    renderer=$!
+    trap 'kill "$renderer" 2>/dev/null || true; exit' TERM INT HUP
+    status=0
+    wait "$renderer" || status=$?
+    trap - TERM INT HUP
+    case $status in
+        0|129|130|143) exit "$status" ;;
+    esac
+fi
+
+echo "Nebula unavailable, using swaybg" >&2
+rm -rf -- "$build"
+trap - EXIT
+exec swaybg -i "$image" -m fill

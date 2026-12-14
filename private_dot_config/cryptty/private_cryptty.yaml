@@ -19,7 +19,7 @@ window:
   # padding:
   #   x: 2
   #   y: 2
-  opacity: 0.86
+  opacity: 0.85
   blur: true
 
 keyboard:

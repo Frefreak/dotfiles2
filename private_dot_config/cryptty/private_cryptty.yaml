@@ -6,30 +6,12 @@ font:
   family: FantasqueSansM Nerd Font Mono
   size: 14
   hinting: false
+
 colors:
-  primary:
-    foreground: '#f8f8f2'
-    background: '#282a36'
-  cursor:
-    cursor: '#f8f8f2'
   normal:
-    black: '#21222c'
-    red: '#ff5555'
-    green: '#50fa7b'
-    yellow: '#f1fa8c'
     blue: '#6272a4'
-    magenta: '#ff79c6'
-    cyan: '#8be9fd'
-    white: '#f8f8f2'
   bright:
-    black: '#6272a4'
-    red: '#ff6e6e'
-    green: '#69ff94'
-    yellow: '#ffffa5'
     blue: '#6272a4'
-    magenta: '#ff92df'
-    cyan: '#a4ffff'
-    white: '#ffffff'
 
 window:
   opengl_color_format: rgba16f
@@ -85,3 +67,27 @@ markers:
 # rendered_text:
 #   enabled:
 #   - latex
+# colors:
+#   primary:
+#     foreground: '#f8f8f2'
+#     background: '#282a36'
+#   cursor:
+#     cursor: '#f8f8f2'
+#   normal:
+#     black: '#21222c'
+#     red: '#ff5555'
+#     green: '#50fa7b'
+#     yellow: '#f1fa8c'
+#     blue: '#bd93f9'
+#     magenta: '#ff79c6'
+#     cyan: '#8be9fd'
+#     white: '#f8f8f2'
+#   bright:
+#     black: '#6272a4'
+#     red: '#ff6e6e'
+#     green: '#69ff94'
+#     yellow: '#ffffa5'
+#     blue: '#d6acff'
+#     magenta: '#ff92df'
+#     cyan: '#a4ffff'
+#     white: '#ffffff'

@@ -28,7 +28,6 @@ Library/**
 .local/share/icons/beeper.png
 .local/share/icons/hicolor/512x512/apps/cryptty.png
 .local/share/fcitx5
-.local/bin/screenshot-annotate
 .local/bin/feishu-tray-monitor
 .config/ghostty
 .config/fish/functions/pass.fish

@@ -73,7 +73,16 @@ set -g status on
 set -g status-position top
 set -g status-interval 1
 set -g status-justify left
-set -g window-status-format " #{?window_bell_flag,#[fg=colour235]#I:#P #W,#[fg=colour246]#I#[fg=colour244]:#P #[fg=colour248]#W} "
+# Cryptty records unread OSC 7501 events per pane. First match wins.
+set -g window-status-format "\
+#{?#{P:#{?#{==:#{@cryptty_alert},blocked},1,}},\
+#[bg=colour210]#[fg=colour235] #I:#P #W ,\
+#{?#{P:#{?#{==:#{@cryptty_alert},error},1,}},\
+#[bg=colour215]#[fg=colour235] #I:#P #W ,\
+#{?#{P:#{?#{==:#{@cryptty_alert},done},1,}},\
+#[bg=colour114]#[fg=colour235] #I:#P #W ,\
+ #{?window_bell_flag,#[fg=colour235]#I:#P #W,\
+#[fg=colour246]#I#[fg=colour244]:#P #[fg=colour248]#W} }}}"
 set -g window-status-current-format "#[fg=colour234,bg=colour247] #I:#P #W "
 set -g window-status-bell-style bg=colour228
 set -g status-left-length 32

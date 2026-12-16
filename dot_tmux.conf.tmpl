@@ -76,7 +76,7 @@ set -g status-justify left
 # Cryptty records unread OSC 7501 events per pane. First match wins.
 set -g window-status-format "\
 #{?#{P:#{?#{==:#{@cryptty_alert},blocked},1,}},\
-#[bg=colour210]#[fg=colour235] #I:#P #W ,\
+#[bg=colour203]#[fg=colour235] #I:#P #W ,\
 #{?#{P:#{?#{==:#{@cryptty_alert},error},1,}},\
 #[bg=colour215]#[fg=colour235] #I:#P #W ,\
 #{?#{P:#{?#{==:#{@cryptty_alert},done},1,}},\

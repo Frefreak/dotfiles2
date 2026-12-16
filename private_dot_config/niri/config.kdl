@@ -237,7 +237,8 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "systemctl" "--user" "start" "waybar.service"
-spawn-at-startup "swayidle" "-w" "timeout" "300" "swaylock -f" \
+spawn-at-startup "swayidle" "-w" "timeout" "300" \
+    "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/lock\" -f" \
     "timeout" "300" "niri msg action power-off-monitors" \
     "resume" "niri msg action power-on-monitors"
 spawn-sh-at-startup "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/auto-width.py\""
@@ -395,7 +396,9 @@ binds {
             "--object-path" "/local/carson/NotificationPanel" \
             "--method" "local.carson.NotificationPanel.Toggle";
     }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title="Lock the Screen" {
+        spawn-sh "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/lock\""
+    }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -eu
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}
+nebula=$config/niri/nebula
+if [[ -r /etc/pam.d/swaylock-plugin && -r $config/swaylock/wallpaper &&
+      -x $nebula/lock-background && -x $nebula/build/nebula-lock &&
+      -r $nebula/cloud.frag ]]; then
+    background='exec "${XDG_CONFIG_HOME:-$HOME/.config}/niri/nebula/lock-background"'
+    eclipse=$nebula/build/swaylock-eclipse
+    if [[ -x $eclipse ]]; then
+        "$eclipse" -C /dev/null "$@" --color 171320 \
+            --indicator-radius 100 --indicator-thickness 1 \
+            --indicator-idle-visible --inside-color 000000e2 \
+            --key-hl-color ffffff --bs-hl-color 909090 \
+            --ring-color c5c5c5 --ring-ver-color ffffff \
+            --ring-wrong-color 999999 --ring-clear-color aaaaaa \
+            --ring-caps-lock-color eeeeee --command-each "$background" &&
+            exit 0
+    fi
+    if command -v swaylock-plugin >/dev/null; then
+        swaylock-plugin -C /dev/null "$@" --color 171320 \
+            --ring-color b4a0d9 --inside-color 17132066 \
+            --command-each "$background" && exit 0
+    fi
+fi
+exec swaylock "$@"

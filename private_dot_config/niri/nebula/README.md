@@ -35,30 +35,28 @@ minutes of inactivity. With one active output and a unique DRM connector
 at launch, it also pauses when that connector reports power off.
 If compilation or rendering fails, the launcher tries swaybg.
 
-## Optional animated lock background
+## Eclipse lock screen
 
-Build the background client locally after applying the files. Supply the
-source directory of
-[swaylock-plugin](https://github.com/mstoeckl/swaylock-plugin)
-for its layer-shell XML. The tested revision was
-`a0154d96d5ced96bfcda7460cfce55a7b7a48686`.
+The Niri launcher uses a patched swaylock-plugin for the clock and halo.
+Keep swaylock-effects installed for fallback. Build on Linux with Meson,
+Ninja, patch, PAM, Pango, Cairo, libxkbcommon and the dependencies above.
 
 ```fish
 cd ~/.config/niri/nebula
-make lock PLUGIN=/path/to/swaylock-plugin
+set tmp (mktemp -d)
+set src $tmp/src
+git clone https://github.com/mstoeckl/swaylock-plugin.git $src
+git -C $src checkout a0154d96d5ced96bfcda7460cfce55a7b7a48686
+patch -d $src -p1 < eclipse.patch
+make lock PLUGIN=$src
+meson setup $tmp/build $src --buildtype=release -Dpam=enabled \
+    -Dman-pages=disabled --prefix=/usr/local --sysconfdir=/etc
+ninja -C $tmp/build
+install -m755 $tmp/build/swaylock-plugin build/swaylock-eclipse
 ```
 
-The launcher uses the local `~/.config/swaylock/wallpaper` symlink by
-default. An optional image argument overrides it. The desktop and lock
-clients both load `cloud.frag` at startup.
-
-Test in a disposable nested session with swaylock-plugin and PAM configured.
-Pass this command as the value of `--command-each` in swaylock-plugin.
-
-```sh
-exec "$HOME/.config/niri/nebula/lock-background"
-```
-
-The client draws the background only. The locker handles authentication
-and the input indicator. The swaylock-effects clock and filters do not
-carry over. The desktop launcher and Niri lock bindings remain independent.
+Link `~/.config/swaylock/wallpaper` to the local PNG. On Arch, if
+`/etc/pam.d/swaylock-plugin` is absent, review `$src/pam/swaylock-plugin`
+against the working swaylock policy before installing it there as root
+(mode 0644). Test unlocking before relying on idle lock. Remove the
+temporary directory after setup. Rebuild both binaries after patch changes.

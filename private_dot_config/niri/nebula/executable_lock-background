@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+
+image=${1:-"${XDG_CONFIG_HOME:-$HOME/.config}/swaylock/wallpaper"}
+image=$(realpath -e -- "$image")
+cd -- "$(dirname -- "$0")"
+exec ./build/nebula-lock "$image"

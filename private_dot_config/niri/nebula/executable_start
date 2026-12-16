@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-image=${1:-"$HOME/Pictures/Wallpapers/nebula-4k.png"}
+image=${1:-"$HOME/Pictures/bnb-violet-nebula-4k.png"}
 image=$(realpath -e -- "$image")
 cd -- "$(dirname -- "$0")"
 build=$(mktemp -d)

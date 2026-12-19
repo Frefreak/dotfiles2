@@ -91,3 +91,8 @@ markers:
 #     magenta: '#ff92df'
 #     cyan: '#a4ffff'
 #     white: '#ffffff'
+# agents:
+#   programs:
+#   - codex
+#   - claude
+#   - agy

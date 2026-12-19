@@ -1,0 +1,23 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h}"
+app="$HOME/Applications/Nebula.app"
+label=local.nebula.wallpaper
+domain="gui/$UID"
+agent="$HOME/Library/LaunchAgents/$label.plist"
+plutil -lint "$agent"
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+contents="$build/Nebula.app/Contents"
+mkdir -p "$contents/MacOS" "$contents/Resources" "$HOME/Applications"
+cp Info.plist "$contents/"
+cp Cloud.metal "$contents/Resources/"
+cp "$HOME/Pictures/bnb-violet-nebula-4k.png" "$contents/Resources/Nebula.png"
+xcrun swiftc -O main.swift -o "$contents/MacOS/Nebula"
+codesign --force --sign - "$build/Nebula.app"
+if launchctl print "$domain/$label" >/dev/null 2>&1; then
+    launchctl bootout "$domain/$label"
+fi
+ditto "$build/Nebula.app" "$app"
+codesign --verify --strict "$app"
+launchctl bootstrap "$domain" "$agent"

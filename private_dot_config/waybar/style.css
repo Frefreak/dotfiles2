@@ -28,6 +28,12 @@ menuitem {
     border-radius: 8px;
 }
 
+menuitem check,
+menuitem radio,
+menuitem arrow {
+    min-height: 16px;
+}
+
 menuitem:hover {
     background: rgba(192, 171, 229, 0.18);
 }

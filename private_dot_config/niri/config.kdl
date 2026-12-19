@@ -409,10 +409,22 @@ binds {
     // The allow-when-locked=true property makes them work even when the session is locked.
     // Using spawn-sh allows to pass multiple arguments together with the command.
     // "-l 1.0" limits the volume to 100%.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn-sh r#"wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0 &&
+            exec "${XDG_CONFIG_HOME:-$HOME/.config}/niri/volume-osd" speaker"#
+    }
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn-sh r#"wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05- &&
+            exec "${XDG_CONFIG_HOME:-$HOME/.config}/niri/volume-osd" speaker"#
+    }
+    XF86AudioMute        allow-when-locked=true {
+        spawn-sh r#"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle &&
+            exec "${XDG_CONFIG_HOME:-$HOME/.config}/niri/volume-osd" speaker"#
+    }
+    XF86AudioMicMute     allow-when-locked=true {
+        spawn-sh r#"wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle &&
+            exec "${XDG_CONFIG_HOME:-$HOME/.config}/niri/volume-osd" mic"#
+    }
 
     // Example media keys mapping using playerctl.
     // This will work with any MPRIS-enabled media player.

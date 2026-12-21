@@ -67,6 +67,13 @@ markers:
 # rendered_text:
 #   enabled:
 #   - latex
+#   - image
+#   - video
+#   enabled:
+#   - latex
+#   - image
+#   enabled:
+#   - latex
 # colors:
 #   primary:
 #     foreground: '#f8f8f2'
@@ -96,3 +103,4 @@ markers:
 #   - codex
 #   - claude
 #   - agy
+# ssh_install: ask

@@ -1,0 +1,18 @@
+#!/bin/zsh
+set -eu
+cd "${0:A:h}"
+directory="$HOME/Library/Screen Savers"
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+saver="$build/Nebula Eclipse.saver"
+contents="$saver/Contents"
+mkdir -p "$contents/MacOS" "$contents/Resources" "$directory"
+cp Eclipse.plist "$contents/Info.plist"
+cat Cloud.metal Eclipse.metal > "$contents/Resources/Cloud.metal"
+image="$(chezmoi source-path)/Pictures/bnb-violet-nebula-4k.png"
+cp "$image" "$contents/Resources/Nebula.png"
+xcrun swiftc -O -emit-library -module-name NebulaEclipse \
+    Renderer.swift Eclipse.swift -o "$contents/MacOS/Eclipse"
+codesign --force --sign - "$saver"
+ditto "$saver" "$directory/Nebula Eclipse.saver"
+codesign --verify --strict "$directory/Nebula Eclipse.saver"

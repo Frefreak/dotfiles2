@@ -6,9 +6,7 @@ vertex float4 fullscreen(uint id [[vertex_id]]) {
     return float4(points[id], 0, 1);
 }
 
-fragment float4 nebula(float4 position [[position]],
-                       texture2d<float> photo [[texture(0)]],
-                       constant float3 &frame [[buffer(0)]]) {
+float4 clouds(float4 position, texture2d<float> photo, float3 frame) {
     constexpr sampler linearFilter(filter::linear, address::clamp_to_edge);
     float2 uv = position.xy / frame.xy;
     float aspect = frame.x / frame.y / (16.f / 9.f);
@@ -45,4 +43,10 @@ fragment float4 nebula(float4 position [[position]],
     float2 source = (uv + shift) * float2(1.778f, 1.f);
     float pulse = sin(t * 1.7f + 20.f * sin(source.x * 39.f) + source.y * 125.f);
     return float4(mix(lit, cloud * (1.f + .22f * pulse), star), 1.f);
+}
+
+fragment float4 nebula(float4 position [[position]],
+                       texture2d<float> photo [[texture(0)]],
+                       constant float3 &frame [[buffer(0)]]) {
+    return clouds(position, photo, frame);
 }

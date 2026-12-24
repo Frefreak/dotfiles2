@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>local.nebula.eclipse</string>
+    <key>CFBundleName</key>
+    <string>Nebula Eclipse</string>
+    <key>CFBundleExecutable</key>
+    <string>Eclipse</string>
+    <key>CFBundlePackageType</key>
+    <string>BNDL</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>NSPrincipalClass</key>
+    <string>NebulaEclipseView</string>
+</dict>
+</plist>

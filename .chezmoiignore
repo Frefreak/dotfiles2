@@ -52,3 +52,7 @@ Library/**
 .config/cryptty/cryptty.local.yaml
 
 .config/swaylock/wallpaper
+
+{{ if and (eq .chezmoi.os "darwin") (eq .chezmoi.hostname "carson") }}
+Pictures/bnb-violet-nebula-4k.png
+{{ end }}

@@ -17,7 +17,7 @@
     "cffi/devices",
     "cffi/notifications",
     "cffi/calendar",
-    "tray"
+    "cffi/tray"
   ],
   "cffi/devices": {
     "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
@@ -27,9 +27,9 @@
     "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
     "options": { "widget": "notifications" }
   },
-  "tray": {
-    "icon-size": 16,
-    "spacing": 10
+  "cffi/tray": {
+    "module_path": "{{ .chezmoi.homeDir }}/.config/waybar/waybar-islands.so",
+    "options": { "widget": "tray", "icon-size": 16 }
   },
   "modules-center": [
     "niri/window"

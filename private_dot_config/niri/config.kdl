@@ -235,8 +235,8 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "systemctl" "--user" "start" "waybar.service"
+// Use Waybar on hosts without Aster.
+spawn-sh-at-startup "systemctl --user start aster.service || systemctl --user start waybar.service"
 spawn-at-startup "swayidle" "-w" "timeout" "300" \
     "exec \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/lock\" -f" \
     "timeout" "300" "niri msg action power-off-monitors" \

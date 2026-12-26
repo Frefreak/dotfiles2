@@ -211,7 +211,7 @@ local spec = {
                 }
             },
             keymap = {
-                preset = 'enter',
+                preset = 'default',
                 -- ['<Tab>'] = {
                 --     function(cmp)
                 --         if cmp.is_active() then
